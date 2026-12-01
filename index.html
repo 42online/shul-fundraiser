@@ -324,6 +324,35 @@ tr.hi td{background:var(--soft)}
 .wa.mini .wa-body{min-height:0;padding:12px}
 .wa.mini .bub{max-width:94%;font-size:16px}
 .shelf svg{display:block;width:100%;max-width:430px;height:auto;border-radius:12px;box-shadow:0 10px 26px rgba(21,26,45,.18)}
+.base-box{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:6px}
+#baseReset{font:inherit;font-weight:700;font-size:15px;border:1px solid rgba(255,255,255,.35);background:transparent;color:inherit;border-radius:999px;padding:7px 16px;cursor:pointer}
+#baseInfo{font-size:14px;opacity:.7}
+.live-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;max-width:1000px}
+.live-res > div{display:flex;flex-direction:column;gap:6px;border:2px solid var(--marker-ink);border-radius:18px;padding:16px 22px;background:rgba(255,255,255,.4)}
+.live-res span{font-weight:700;font-size:clamp(18px,1.8vw,22px)}
+.live-res b{font-family:var(--f-display);font-weight:700;font-size:clamp(64px,8vw,116px);line-height:1;direction:ltr;text-align:right}
+.live-res > div:first-child b{color:#11692C}
+.golink.small{font-size:16px;padding:10px 18px}
+.goal{width:min(100%,760px);display:flex;flex-direction:column;gap:10px}
+.goal-n{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.goal-n span{font-size:clamp(20px,2.2vw,28px);font-weight:700}
+.goal-n b{font-family:var(--f-display);font-size:clamp(56px,7vw,96px);line-height:1;color:#4ADE80;direction:ltr}
+.goal-bar{height:22px;border-radius:11px;background:rgba(255,255,255,.15);overflow:hidden;direction:rtl}
+.goal-bar i{display:block;height:100%;width:0;background:#4ADE80;border-radius:11px;transition:width 1s ease}
+.goal-p{font-size:18px;opacity:.85}
+.timer.dark-t{max-width:480px;width:100%;color:var(--ink)}
+.toasts{position:fixed;left:20px;bottom:86px;z-index:50;display:flex;flex-direction:column-reverse;gap:10px;pointer-events:none;width:min(360px,calc(100vw - 40px))}
+.toast{direction:rtl;background:#15803D;color:#fff;border-radius:16px;padding:12px 18px 12px 16px;box-shadow:0 14px 34px rgba(0,0,0,.28);display:flex;flex-direction:column;gap:2px;transform:translateX(-120%);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1.2),opacity .45s}
+.toast.in{transform:none;opacity:1}
+.toast.out{opacity:0;transform:translateY(12px)}
+.toast .amt{font-family:var(--f-display);font-weight:700;font-size:44px;line-height:1;direction:ltr;text-align:right}
+.toast .by{font-weight:700;font-size:20px}
+.toast .who{font-size:14px;opacity:.85}
+.live-dot{display:inline-block;margin-inline-start:10px;font-size:12px;font-family:var(--f-body);color:var(--muted);background:var(--sheet);border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.live-dot i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#9CA3AF;margin-inline-end:6px;vertical-align:middle}
+.live-dot.ok i{background:#16A34A}
+.live-dot.bad i{background:#DC2626}
+@media (max-width:860px){.live-dot{display:none}}
 </style>
 
 
@@ -343,13 +372,14 @@ tr.hi td{background:var(--soft)}
   <div class="body" style="justify-content:center">
     <p class="lead" style="font-size:clamp(22px,2.4vw,30px);font-weight:700;color:var(--marker)">המשימה:</p>
     <h1>100,000 ש״ח בשעה וחצי!</h1>
-    <p class="lead">9 שלבים. בכל שלב משימה אחת על המסך, ו-10 דקות לבצע אותה.</p>
+    <p class="lead">11 שלבים. בכל שלב משימה אחת על המסך, ו-5 דקות לבצע אותה.</p>
+    <div class="base-box"><button type="button" id="baseReset">▶ מתחילים! המונה מתאפס</button><span id="baseInfo"></span></div>
   </div>
 </section>
 
 <!-- STAGE 1 -->
-<section class="slide" data-sec="שלב 1: ההורים" data-title="ההורים" id="stage-1">
-  <div class="strip"><span class="sec">שלב 1 מתוך 9</span><span>ההורים</span><span class="need">⏱ 10 דקות</span></div>
+<section class="slide" data-sec="שלב 1: ההורים" data-title="ההורים" id="stage-1" data-stagenum="1">
+  <div class="strip"><span class="sec">שלב 1 מתוך 11</span><span>ההורים</span><span class="need">⏱ 5 דקות</span></div>
   <div class="body">
     <h2>שלב 1: ההורים 📞</h2>
     <div class="task">
@@ -359,18 +389,20 @@ tr.hi td{background:var(--soft)}
         <p>בחודש. כל אחד לפי יכולתו.</p>
         <p>אנחנו יודעים שההורים של רובכם כבר תרמו. אבל זה לא אומר שהם לא יכולים לעשות <b>הוראת קבע קטנה</b>, נכון? 😉</p>
       </div>
-      <div class="timer" data-key="t1" data-min="10"></div>
+      <div class="timer" data-key="t1" data-min="5"></div>
     </div>
   </div>
 </section>
 <section class="slide marker" data-sec="שלב 1: ההורים" data-title="כמה השגנו: ההורים" id="results-1">
   <div class="strip"><span class="sec">סיכום שלב 1</span><span>ההורים</span></div>
-  <div class="body"><h2>בואו נראה כמה השגנו בשלב 1 🎯</h2><a class="golink" href="https://www.charidy.com/yachdavc" target="_blank" rel="noopener">לצפייה בתוצאות באתר ההתרמה ←</a><p class="url ltr">charidy.com/yachdavc</p></div>
+  <div class="body"><h2>בואו נראה כמה השגנו בשלב 1 🎯</h2>
+    <div class="live-res"><div><span>בשלב הזה</span><b class="since-stage" data-stage="1">…</b></div><div><span>מתחילת הערב</span><b class="since-base">…</b></div></div>
+    <a class="golink small" href="https://www.charidy.com/yachdavc" target="_blank" rel="noopener">לעמוד ההתרמה ←</a></div>
 </section>
 
 <!-- STAGE 2 -->
-<section class="slide" data-sec="שלב 2: האחים" data-title="האחים" id="stage-2">
-  <div class="strip"><span class="sec">שלב 2 מתוך 9</span><span>האחים</span><span class="need">⏱ 10 דקות</span></div>
+<section class="slide" data-sec="שלב 2: האחים" data-title="האחים" id="stage-2" data-stagenum="2">
+  <div class="strip"><span class="sec">שלב 2 מתוך 11</span><span>האחים</span><span class="need">⏱ 5 דקות</span></div>
   <div class="body">
     <h2>שלב 2: האחים 👫</h2>
     <div class="task">
@@ -379,18 +411,20 @@ tr.hi td{background:var(--soft)}
         <p>אפילו 20 ₪ בחודש. פחות ממנת פלאפל 🥙</p>
         <p><b>כבר תרמו?</b> לא משנה. עכשיו מבקשים הוראת קבע.</p>
       </div>
-      <div class="timer" data-key="t2" data-min="10"></div>
+      <div class="timer" data-key="t2" data-min="5"></div>
     </div>
   </div>
 </section>
 <section class="slide marker" data-sec="שלב 2: האחים" data-title="כמה השגנו: האחים" id="results-2">
   <div class="strip"><span class="sec">סיכום שלב 2</span><span>האחים</span></div>
-  <div class="body"><h2>בואו נראה כמה השגנו בשלב 2 🎯</h2><a class="golink" href="https://www.charidy.com/yachdavc" target="_blank" rel="noopener">לצפייה בתוצאות באתר ההתרמה ←</a><p class="url ltr">charidy.com/yachdavc</p></div>
+  <div class="body"><h2>בואו נראה כמה השגנו בשלב 2 🎯</h2>
+    <div class="live-res"><div><span>בשלב הזה</span><b class="since-stage" data-stage="2">…</b></div><div><span>מתחילת הערב</span><b class="since-base">…</b></div></div>
+    <a class="golink small" href="https://www.charidy.com/yachdavc" target="_blank" rel="noopener">לעמוד ההתרמה ←</a></div>
 </section>
 
 <!-- STAGE 3 -->
-<section class="slide" data-sec="שלב 3: הקולגות" data-title="הקולגות" id="stage-3">
-  <div class="strip"><span class="sec">שלב 3 מתוך 9</span><span>הקולגות</span><span class="need">⏱ 10 דקות</span></div>
+<section class="slide" data-sec="שלב 3: הקולגות" data-title="הקולגות" id="stage-3" data-stagenum="3">
+  <div class="strip"><span class="sec">שלב 3 מתוך 11</span><span>הקולגות</span><span class="need">⏱ 5 דקות</span></div>
   <div class="body">
     <h2>שלב 3: הקולגות 💼</h2>
     <div class="task">
@@ -401,18 +435,20 @@ tr.hi td{background:var(--soft)}
         <p><b>3... 2... 1... מתחילים!</b></p>
         <div class="winners"><label><span>🏆</span><input type="text" data-store="w3-1" placeholder="שם הזוכה"></label></div>
       </div>
-      <div class="timer" data-key="t3" data-min="10"></div>
+      <div class="timer" data-key="t3" data-min="5"></div>
     </div>
   </div>
 </section>
 <section class="slide marker" data-sec="שלב 3: הקולגות" data-title="כמה השגנו: הקולגות" id="results-3">
   <div class="strip"><span class="sec">סיכום שלב 3</span><span>הקולגות</span></div>
-  <div class="body"><h2>בואו נראה כמה השגנו בשלב 3 🎯</h2><a class="golink" href="https://www.charidy.com/yachdavc" target="_blank" rel="noopener">לצפייה בתוצאות באתר ההתרמה ←</a><p class="url ltr">charidy.com/yachdavc</p></div>
+  <div class="body"><h2>בואו נראה כמה השגנו בשלב 3 🎯</h2>
+    <div class="live-res"><div><span>בשלב הזה</span><b class="since-stage" data-stage="3">…</b></div><div><span>מתחילת הערב</span><b class="since-base">…</b></div></div>
+    <a class="golink small" href="https://www.charidy.com/yachdavc" target="_blank" rel="noopener">לעמוד ההתרמה ←</a></div>
 </section>
 
 <!-- STAGE 4 -->
-<section class="slide" data-sec="שלב 4: השכן" data-title="השכן" id="stage-4">
-  <div class="strip"><span class="sec">שלב 4 מתוך 9</span><span>השכן</span><span class="need">⏱ 10 דקות</span></div>
+<section class="slide" data-sec="שלב 4: השכן" data-title="השכן" id="stage-4" data-stagenum="4">
+  <div class="strip"><span class="sec">שלב 4 מתוך 11</span><span>השכן</span><span class="need">⏱ 5 דקות</span></div>
   <div class="body">
     <h2>שלב 4: השכן 🏢</h2>
     <div class="task">
@@ -429,19 +465,21 @@ tr.hi td{background:var(--soft)}
           <label><span>5</span><input type="text" data-store="w4-5" placeholder="שם"></label>
         </div>
       </div>
-      <div class="timer" data-key="t4" data-min="10"></div>
+      <div class="timer" data-key="t4" data-min="5"></div>
     </div>
   </div>
 </section>
 <section class="slide marker" data-sec="שלב 4: השכן" data-title="כמה השגנו: השכן" id="results-4">
   <div class="strip"><span class="sec">סיכום שלב 4</span><span>השכן</span></div>
-  <div class="body"><h2>בואו נראה כמה השגנו בשלב 4 🎯</h2><a class="golink" href="https://www.charidy.com/yachdavc" target="_blank" rel="noopener">לצפייה בתוצאות באתר ההתרמה ←</a><p class="url ltr">charidy.com/yachdavc</p></div>
+  <div class="body"><h2>בואו נראה כמה השגנו בשלב 4 🎯</h2>
+    <div class="live-res"><div><span>בשלב הזה</span><b class="since-stage" data-stage="4">…</b></div><div><span>מתחילת הערב</span><b class="since-base">…</b></div></div>
+    <a class="golink small" href="https://www.charidy.com/yachdavc" target="_blank" rel="noopener">לעמוד ההתרמה ←</a></div>
 </section>
 
 <!-- STAGE 5 -->
-<section class="slide dark center" data-sec="שלב 5: שיטת יראת" data-title="שיטת יראת" id="stage-5">
+<section class="slide dark center" data-sec="שלב 5: שיטת יראת" data-title="שיטת יראת" id="stage-5" data-stagenum="5">
   <div class="clap" aria-hidden="true"></div>
-  <div class="strip"><span class="sec">שלב 5 מתוך 9</span><span>שיטת יראת</span></div>
+  <div class="strip"><span class="sec">שלב 5 מתוך 11</span><span>שיטת יראת</span></div>
   <div class="body">
     <h1>שיטת יראת</h1>
     <p class="lead" style="font-size:clamp(26px,3vw,38px)">מה זה אומר?</p>
@@ -449,7 +487,7 @@ tr.hi td{background:var(--soft)}
   </div>
 </section>
 <section class="slide" data-sec="שלב 5: שיטת יראת" data-title="יראת: ההודעות" id="stage-5-chat">
-  <div class="strip"><span class="sec">שלב 5 מתוך 9</span><span>שיטת יראת</span><span class="need">⏱ 10 דקות</span></div>
+  <div class="strip"><span class="sec">שלב 5 מתוך 11</span><span>שיטת יראת</span><span class="need">⏱ 5 דקות</span></div>
   <div class="body">
     <div class="task chat">
       <div class="wa" aria-label="הדמיית שיחת ווטסאפ">
@@ -461,18 +499,20 @@ tr.hi td{background:var(--soft)}
           <div class="bub out" data-delay="5900">גועל נפש. חשבנו שאנחנו חברות, אבל סבבה.<span class="meta">21:06 <em>✓✓</em></span></div>
         </div>
       </div>
-      <div class="timer" data-key="t5" data-min="10"></div>
+      <div class="timer" data-key="t5" data-min="5"></div>
     </div>
   </div>
 </section>
 <section class="slide marker" data-sec="שלב 5: שיטת יראת" data-title="כמה השגנו: יראת" id="results-5">
   <div class="strip"><span class="sec">סיכום שלב 5</span><span>שיטת יראת</span></div>
-  <div class="body"><h2>בואו נראה כמה השגנו בשלב 5 🎯</h2><a class="golink" href="https://www.charidy.com/yachdavc" target="_blank" rel="noopener">לצפייה בתוצאות באתר ההתרמה ←</a><p class="url ltr">charidy.com/yachdavc</p></div>
+  <div class="body"><h2>בואו נראה כמה השגנו בשלב 5 🎯</h2>
+    <div class="live-res"><div><span>בשלב הזה</span><b class="since-stage" data-stage="5">…</b></div><div><span>מתחילת הערב</span><b class="since-base">…</b></div></div>
+    <a class="golink small" href="https://www.charidy.com/yachdavc" target="_blank" rel="noopener">לעמוד ההתרמה ←</a></div>
 </section>
 
 <!-- STAGE 6 -->
-<section class="slide" data-sec="שלב 6: החמות" data-title="החמות" id="stage-6">
-  <div class="strip"><span class="sec">שלב 6 מתוך 9</span><span>החמות</span><span class="need">⏱ 10 דקות</span></div>
+<section class="slide" data-sec="שלב 6: החמות" data-title="החמות" id="stage-6" data-stagenum="6">
+  <div class="strip"><span class="sec">שלב 6 מתוך 11</span><span>החמות</span><span class="need">⏱ 5 דקות</span></div>
   <div class="body">
     <h2>שלב 6: החמות 📱😱</h2>
     <div class="task">
@@ -482,18 +522,20 @@ tr.hi td{background:var(--soft)}
         <p>מרגיעים אותה: הכול בסדר. רק צריך שתפתח מהר את הארנק 👛</p>
         <p class="bonus">⭐ <b>בונוס:</b> פרס למי שמשיג הוראת קבע קטנה! 🏆</p>
       </div>
-      <div class="timer" data-key="t6" data-min="10"></div>
+      <div class="timer" data-key="t6" data-min="5"></div>
     </div>
   </div>
 </section>
 <section class="slide marker" data-sec="שלב 6: החמות" data-title="כמה השגנו: החמות" id="results-6">
   <div class="strip"><span class="sec">סיכום שלב 6</span><span>החמות</span></div>
-  <div class="body"><h2>בואו נראה כמה השגנו בשלב 6 🎯</h2><a class="golink" href="https://www.charidy.com/yachdavc" target="_blank" rel="noopener">לצפייה בתוצאות באתר ההתרמה ←</a><p class="url ltr">charidy.com/yachdavc</p></div>
+  <div class="body"><h2>בואו נראה כמה השגנו בשלב 6 🎯</h2>
+    <div class="live-res"><div><span>בשלב הזה</span><b class="since-stage" data-stage="6">…</b></div><div><span>מתחילת הערב</span><b class="since-base">…</b></div></div>
+    <a class="golink small" href="https://www.charidy.com/yachdavc" target="_blank" rel="noopener">לעמוד ההתרמה ←</a></div>
 </section>
 
 <!-- STAGE 7 -->
-<section class="slide" data-sec="שלב 7: הארונות" data-title="הארונות" id="stage-7">
-  <div class="strip"><span class="sec">שלב 7 מתוך 9</span><span>הארונות לבית הכנסת</span><span class="need">⏱ 10 דקות</span></div>
+<section class="slide" data-sec="שלב 7: הארונות" data-title="הארונות" id="stage-7" data-stagenum="7">
+  <div class="strip"><span class="sec">שלב 7 מתוך 11</span><span>הארונות לבית הכנסת</span><span class="need">⏱ 5 דקות</span></div>
   <div class="body">
     <h2>שלב 7: הארונות לבית הכנסת 📚</h2>
     <div class="task">
@@ -505,7 +547,7 @@ tr.hi td{background:var(--soft)}
         <div class="shelf" aria-label="איור של ספריית סידורים"><svg viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ספריית סידורים"><defs><linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A6A3C"/><stop offset="1" stop-color="#6E4524"/></linearGradient><linearGradient id="bk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient><linearGradient id="in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B2414"/><stop offset="1" stop-color="#5A3820"/></linearGradient></defs><rect x="0" y="0" width="640" height="250" rx="12" fill="url(#wd)"/><rect x="16" y="14" width="608" height="222" rx="4" fill="url(#in)"/><rect x="22" y="33" width="20" height="71" rx="2" fill="#14365A"/><rect x="22" y="33" width="20" height="71" rx="2" fill="url(#bk)"/><rect x="24" y="41" width="16" height="2.2" fill="#D9B55A"/><rect x="24" y="92" width="16" height="2.2" fill="#D9B55A"/><rect x="30.8" y="55.72" width="2.4" height="21.3" rx="1" fill="#D9B55A" opacity=".9"/><rect x="42" y="34" width="24" height="70" rx="2" fill="#7A2433"/><rect x="42" y="34" width="24" height="70" rx="2" fill="url(#bk)"/><rect x="44" y="42" width="20" height="2.2" fill="#D9B55A"/><rect x="44" y="92" width="20" height="2.2" fill="#D9B55A"/><rect x="52.8" y="56.400000000000006" width="2.4" height="21.0" rx="1" fill="#D9B55A" opacity=".9"/><rect x="67" y="35" width="16" height="69" rx="2" fill="#14365A"/><rect x="67" y="35" width="16" height="69" rx="2" fill="url(#bk)"/><rect x="69" y="43" width="12" height="2.2" fill="#D9B55A"/><rect x="69" y="92" width="12" height="2.2" fill="#D9B55A"/><rect x="73.8" y="57.08" width="2.4" height="20.7" rx="1" fill="#D9B55A" opacity=".9"/><rect x="84" y="24" width="16" height="80" rx="2" fill="#1F2F5C"/><rect x="84" y="24" width="16" height="80" rx="2" fill="url(#bk)"/><rect x="86" y="32" width="12" height="2.2" fill="#D9B55A"/><rect x="86" y="92" width="12" height="2.2" fill="#D9B55A"/><rect x="90.8" y="49.6" width="2.4" height="24.0" rx="1" fill="#D9B55A" opacity=".9"/><g transform="rotate(-12 100 104)"><rect x="100" y="36" width="18" height="68" rx="2" fill="#14365A"/><rect x="100" y="36" width="18" height="68" rx="2" fill="url(#bk)"/></g><rect x="132" y="36" width="18" height="68" rx="2" fill="#1E4A3A"/><rect x="132" y="36" width="18" height="68" rx="2" fill="url(#bk)"/><rect x="134" y="44" width="14" height="2.2" fill="#D9B55A"/><rect x="134" y="92" width="14" height="2.2" fill="#D9B55A"/><rect x="139.8" y="57.760000000000005" width="2.4" height="20.4" rx="1" fill="#D9B55A" opacity=".9"/><rect x="151" y="34" width="24" height="70" rx="2" fill="#24305E"/><rect x="151" y="34" width="24" height="70" rx="2" fill="url(#bk)"/><rect x="153" y="42" width="20" height="2.2" fill="#D9B55A"/><rect x="153" y="92" width="20" height="2.2" fill="#D9B55A"/><rect x="161.8" y="56.400000000000006" width="2.4" height="21.0" rx="1" fill="#D9B55A" opacity=".9"/><rect x="176" y="31" width="16" height="73" rx="2" fill="#7A2433"/><rect x="176" y="31" width="16" height="73" rx="2" fill="url(#bk)"/><rect x="178" y="39" width="12" height="2.2" fill="#D9B55A"/><rect x="178" y="92" width="12" height="2.2" fill="#D9B55A"/><rect x="182.8" y="54.36" width="2.4" height="21.9" rx="1" fill="#D9B55A" opacity=".9"/><rect x="192" y="36" width="24" height="68" rx="2" fill="#3A2A1E"/><rect x="192" y="36" width="24" height="68" rx="2" fill="url(#bk)"/><rect x="194" y="44" width="20" height="2.2" fill="#D9B55A"/><rect x="194" y="92" width="20" height="2.2" fill="#D9B55A"/><rect x="202.8" y="57.760000000000005" width="2.4" height="20.4" rx="1" fill="#D9B55A" opacity=".9"/><rect x="218" y="23" width="20" height="81" rx="2" fill="#2E2A4F"/><rect x="218" y="23" width="20" height="81" rx="2" fill="url(#bk)"/><rect x="220" y="31" width="16" height="2.2" fill="#D9B55A"/><rect x="220" y="92" width="16" height="2.2" fill="#D9B55A"/><rect x="226.8" y="48.92" width="2.4" height="24.3" rx="1" fill="#D9B55A" opacity=".9"/><rect x="239" y="30" width="18" height="74" rx="2" fill="#6B1E2A"/><rect x="239" y="30" width="18" height="74" rx="2" fill="url(#bk)"/><rect x="241" y="38" width="14" height="2.2" fill="#D9B55A"/><rect x="241" y="92" width="14" height="2.2" fill="#D9B55A"/><rect x="246.8" y="53.68" width="2.4" height="22.2" rx="1" fill="#D9B55A" opacity=".9"/><rect x="259" y="23" width="20" height="81" rx="2" fill="#24305E"/><rect x="259" y="23" width="20" height="81" rx="2" fill="url(#bk)"/><rect x="261" y="31" width="16" height="2.2" fill="#D9B55A"/><rect x="261" y="92" width="16" height="2.2" fill="#D9B55A"/><rect x="267.8" y="48.92" width="2.4" height="24.3" rx="1" fill="#D9B55A" opacity=".9"/><rect x="279" y="24" width="16" height="80" rx="2" fill="#1E4A3A"/><rect x="279" y="24" width="16" height="80" rx="2" fill="url(#bk)"/><rect x="281" y="32" width="12" height="2.2" fill="#D9B55A"/><rect x="281" y="92" width="12" height="2.2" fill="#D9B55A"/><rect x="285.8" y="49.6" width="2.4" height="24.0" rx="1" fill="#D9B55A" opacity=".9"/><rect x="296" y="24" width="22" height="80" rx="2" fill="#1F2F5C"/><rect x="296" y="24" width="22" height="80" rx="2" fill="url(#bk)"/><rect x="298" y="32" width="18" height="2.2" fill="#D9B55A"/><rect x="298" y="92" width="18" height="2.2" fill="#D9B55A"/><rect x="305.8" y="49.6" width="2.4" height="24.0" rx="1" fill="#D9B55A" opacity=".9"/><rect x="318" y="27" width="24" height="77" rx="2" fill="#7A2433"/><rect x="318" y="27" width="24" height="77" rx="2" fill="url(#bk)"/><rect x="320" y="35" width="20" height="2.2" fill="#D9B55A"/><rect x="320" y="92" width="20" height="2.2" fill="#D9B55A"/><rect x="328.8" y="51.64" width="2.4" height="23.099999999999998" rx="1" fill="#D9B55A" opacity=".9"/><rect x="344" y="23" width="24" height="81" rx="2" fill="#6B1E2A"/><rect x="344" y="23" width="24" height="81" rx="2" fill="url(#bk)"/><rect x="346" y="31" width="20" height="2.2" fill="#D9B55A"/><rect x="346" y="92" width="20" height="2.2" fill="#D9B55A"/><rect x="354.8" y="48.92" width="2.4" height="24.3" rx="1" fill="#D9B55A" opacity=".9"/><rect x="369" y="35" width="22" height="69" rx="2" fill="#1F2F5C"/><rect x="369" y="35" width="22" height="69" rx="2" fill="url(#bk)"/><rect x="371" y="43" width="18" height="2.2" fill="#D9B55A"/><rect x="371" y="92" width="18" height="2.2" fill="#D9B55A"/><rect x="378.8" y="57.08" width="2.4" height="20.7" rx="1" fill="#D9B55A" opacity=".9"/><rect x="392" y="23" width="26" height="81" rx="2" fill="#24305E"/><rect x="392" y="23" width="26" height="81" rx="2" fill="url(#bk)"/><rect x="394" y="31" width="22" height="2.2" fill="#D9B55A"/><rect x="394" y="92" width="22" height="2.2" fill="#D9B55A"/><rect x="403.8" y="48.92" width="2.4" height="24.3" rx="1" fill="#D9B55A" opacity=".9"/><rect x="419" y="23" width="16" height="81" rx="2" fill="#7A2433"/><rect x="419" y="23" width="16" height="81" rx="2" fill="url(#bk)"/><rect x="421" y="31" width="12" height="2.2" fill="#D9B55A"/><rect x="421" y="92" width="12" height="2.2" fill="#D9B55A"/><rect x="425.8" y="48.92" width="2.4" height="24.3" rx="1" fill="#D9B55A" opacity=".9"/><rect x="435" y="36" width="22" height="68" rx="2" fill="#3A2A1E"/><rect x="435" y="36" width="22" height="68" rx="2" fill="url(#bk)"/><rect x="437" y="44" width="18" height="2.2" fill="#D9B55A"/><rect x="437" y="92" width="18" height="2.2" fill="#D9B55A"/><rect x="444.8" y="57.760000000000005" width="2.4" height="20.4" rx="1" fill="#D9B55A" opacity=".9"/><rect x="458" y="30" width="26" height="74" rx="2" fill="#14365A"/><rect x="458" y="30" width="26" height="74" rx="2" fill="url(#bk)"/><rect x="460" y="38" width="22" height="2.2" fill="#D9B55A"/><rect x="460" y="92" width="22" height="2.2" fill="#D9B55A"/><rect x="469.8" y="53.68" width="2.4" height="22.2" rx="1" fill="#D9B55A" opacity=".9"/><rect x="486" y="32" width="16" height="72" rx="2" fill="#2E2A4F"/><rect x="486" y="32" width="16" height="72" rx="2" fill="url(#bk)"/><rect x="488" y="40" width="12" height="2.2" fill="#D9B55A"/><rect x="488" y="92" width="12" height="2.2" fill="#D9B55A"/><rect x="492.8" y="55.04" width="2.4" height="21.599999999999998" rx="1" fill="#D9B55A" opacity=".9"/><rect x="503" y="24" width="18" height="80" rx="2" fill="#24305E"/><rect x="503" y="24" width="18" height="80" rx="2" fill="url(#bk)"/><rect x="505" y="32" width="14" height="2.2" fill="#D9B55A"/><rect x="505" y="92" width="14" height="2.2" fill="#D9B55A"/><rect x="510.8" y="49.6" width="2.4" height="24.0" rx="1" fill="#D9B55A" opacity=".9"/><rect x="522" y="25" width="26" height="79" rx="2" fill="#3A2A1E"/><rect x="522" y="25" width="26" height="79" rx="2" fill="url(#bk)"/><rect x="524" y="33" width="22" height="2.2" fill="#D9B55A"/><rect x="524" y="92" width="22" height="2.2" fill="#D9B55A"/><rect x="533.8" y="50.28" width="2.4" height="23.7" rx="1" fill="#D9B55A" opacity=".9"/><rect x="549" y="30" width="18" height="74" rx="2" fill="#3A2A1E"/><rect x="549" y="30" width="18" height="74" rx="2" fill="url(#bk)"/><rect x="551" y="38" width="14" height="2.2" fill="#D9B55A"/><rect x="551" y="92" width="14" height="2.2" fill="#D9B55A"/><rect x="556.8" y="53.68" width="2.4" height="22.2" rx="1" fill="#D9B55A" opacity=".9"/><rect x="568" y="28" width="20" height="76" rx="2" fill="#1F2F5C"/><rect x="568" y="28" width="20" height="76" rx="2" fill="url(#bk)"/><rect x="570" y="36" width="16" height="2.2" fill="#D9B55A"/><rect x="570" y="92" width="16" height="2.2" fill="#D9B55A"/><rect x="576.8" y="52.32" width="2.4" height="22.8" rx="1" fill="#D9B55A" opacity=".9"/><rect x="589" y="27" width="24" height="77" rx="2" fill="#1E4A3A"/><rect x="589" y="27" width="24" height="77" rx="2" fill="url(#bk)"/><rect x="591" y="35" width="20" height="2.2" fill="#D9B55A"/><rect x="591" y="92" width="20" height="2.2" fill="#D9B55A"/><rect x="599.8" y="51.64" width="2.4" height="23.099999999999998" rx="1" fill="#D9B55A" opacity=".9"/><rect x="10" y="104" width="620" height="9" rx="2" fill="#8A5A30"/><rect x="10" y="104" width="620" height="2" fill="#B48352"/><rect x="22" y="126" width="22" height="88" rx="2" fill="#14365A"/><rect x="22" y="126" width="22" height="88" rx="2" fill="url(#bk)"/><rect x="24" y="134" width="18" height="2.2" fill="#D9B55A"/><rect x="24" y="202" width="18" height="2.2" fill="#D9B55A"/><rect x="31.8" y="154.16" width="2.4" height="26.4" rx="1" fill="#D9B55A" opacity=".9"/><rect x="46" y="128" width="16" height="86" rx="2" fill="#14365A"/><rect x="46" y="128" width="16" height="86" rx="2" fill="url(#bk)"/><rect x="48" y="136" width="12" height="2.2" fill="#D9B55A"/><rect x="48" y="202" width="12" height="2.2" fill="#D9B55A"/><rect x="52.8" y="155.52" width="2.4" height="25.8" rx="1" fill="#D9B55A" opacity=".9"/><rect x="62" y="129" width="18" height="85" rx="2" fill="#1E4A3A"/><rect x="62" y="129" width="18" height="85" rx="2" fill="url(#bk)"/><rect x="64" y="137" width="14" height="2.2" fill="#D9B55A"/><rect x="64" y="202" width="14" height="2.2" fill="#D9B55A"/><rect x="69.8" y="156.2" width="2.4" height="25.5" rx="1" fill="#D9B55A" opacity=".9"/><rect x="80" y="143" width="16" height="71" rx="2" fill="#1E4A3A"/><rect x="80" y="143" width="16" height="71" rx="2" fill="url(#bk)"/><rect x="82" y="151" width="12" height="2.2" fill="#D9B55A"/><rect x="82" y="202" width="12" height="2.2" fill="#D9B55A"/><rect x="86.8" y="165.72" width="2.4" height="21.3" rx="1" fill="#D9B55A" opacity=".9"/><rect x="97" y="143" width="24" height="71" rx="2" fill="#6B1E2A"/><rect x="97" y="143" width="24" height="71" rx="2" fill="url(#bk)"/><rect x="99" y="151" width="20" height="2.2" fill="#D9B55A"/><rect x="99" y="202" width="20" height="2.2" fill="#D9B55A"/><rect x="107.8" y="165.72" width="2.4" height="21.3" rx="1" fill="#D9B55A" opacity=".9"/><rect x="123" y="135" width="18" height="79" rx="2" fill="#7A2433"/><rect x="123" y="135" width="18" height="79" rx="2" fill="url(#bk)"/><rect x="125" y="143" width="14" height="2.2" fill="#D9B55A"/><rect x="125" y="202" width="14" height="2.2" fill="#D9B55A"/><rect x="130.8" y="160.28" width="2.4" height="23.7" rx="1" fill="#D9B55A" opacity=".9"/><rect x="143" y="140" width="16" height="74" rx="2" fill="#2E2A4F"/><rect x="143" y="140" width="16" height="74" rx="2" fill="url(#bk)"/><rect x="145" y="148" width="12" height="2.2" fill="#D9B55A"/><rect x="145" y="202" width="12" height="2.2" fill="#D9B55A"/><rect x="149.8" y="163.68" width="2.4" height="22.2" rx="1" fill="#D9B55A" opacity=".9"/><rect x="161" y="128" width="22" height="86" rx="2" fill="#24305E"/><rect x="161" y="128" width="22" height="86" rx="2" fill="url(#bk)"/><rect x="163" y="136" width="18" height="2.2" fill="#D9B55A"/><rect x="163" y="202" width="18" height="2.2" fill="#D9B55A"/><rect x="170.8" y="155.52" width="2.4" height="25.8" rx="1" fill="#D9B55A" opacity=".9"/><rect x="183" y="133" width="26" height="81" rx="2" fill="#24305E"/><rect x="183" y="133" width="26" height="81" rx="2" fill="url(#bk)"/><rect x="185" y="141" width="22" height="2.2" fill="#D9B55A"/><rect x="185" y="202" width="22" height="2.2" fill="#D9B55A"/><rect x="194.8" y="158.92000000000002" width="2.4" height="24.3" rx="1" fill="#D9B55A" opacity=".9"/><rect x="210" y="143" width="24" height="71" rx="2" fill="#3A2A1E"/><rect x="210" y="143" width="24" height="71" rx="2" fill="url(#bk)"/><rect x="212" y="151" width="20" height="2.2" fill="#D9B55A"/><rect x="212" y="202" width="20" height="2.2" fill="#D9B55A"/><rect x="220.8" y="165.72" width="2.4" height="21.3" rx="1" fill="#D9B55A" opacity=".9"/><rect x="235" y="126" width="18" height="88" rx="2" fill="#1F2F5C"/><rect x="235" y="126" width="18" height="88" rx="2" fill="url(#bk)"/><rect x="237" y="134" width="14" height="2.2" fill="#D9B55A"/><rect x="237" y="202" width="14" height="2.2" fill="#D9B55A"/><rect x="242.8" y="154.16" width="2.4" height="26.4" rx="1" fill="#D9B55A" opacity=".9"/><rect x="254" y="141" width="26" height="73" rx="2" fill="#24305E"/><rect x="254" y="141" width="26" height="73" rx="2" fill="url(#bk)"/><rect x="256" y="149" width="22" height="2.2" fill="#D9B55A"/><rect x="256" y="202" width="22" height="2.2" fill="#D9B55A"/><rect x="265.8" y="164.36" width="2.4" height="21.9" rx="1" fill="#D9B55A" opacity=".9"/><rect x="281" y="136" width="20" height="78" rx="2" fill="#7A2433"/><rect x="281" y="136" width="20" height="78" rx="2" fill="url(#bk)"/><rect x="283" y="144" width="16" height="2.2" fill="#D9B55A"/><rect x="283" y="202" width="16" height="2.2" fill="#D9B55A"/><rect x="289.8" y="160.96" width="2.4" height="23.4" rx="1" fill="#D9B55A" opacity=".9"/><rect x="302" y="131" width="18" height="83" rx="2" fill="#3A2A1E"/><rect x="302" y="131" width="18" height="83" rx="2" fill="url(#bk)"/><rect x="304" y="139" width="14" height="2.2" fill="#D9B55A"/><rect x="304" y="202" width="14" height="2.2" fill="#D9B55A"/><rect x="309.8" y="157.56" width="2.4" height="24.9" rx="1" fill="#D9B55A" opacity=".9"/><rect x="322" y="143" width="20" height="71" rx="2" fill="#1F2F5C"/><rect x="322" y="143" width="20" height="71" rx="2" fill="url(#bk)"/><rect x="324" y="151" width="16" height="2.2" fill="#D9B55A"/><rect x="324" y="202" width="16" height="2.2" fill="#D9B55A"/><rect x="330.8" y="165.72" width="2.4" height="21.3" rx="1" fill="#D9B55A" opacity=".9"/><rect x="344" y="137" width="20" height="77" rx="2" fill="#7A2433"/><rect x="344" y="137" width="20" height="77" rx="2" fill="url(#bk)"/><rect x="346" y="145" width="16" height="2.2" fill="#D9B55A"/><rect x="346" y="202" width="16" height="2.2" fill="#D9B55A"/><rect x="352.8" y="161.64" width="2.4" height="23.099999999999998" rx="1" fill="#D9B55A" opacity=".9"/><rect x="365" y="141" width="20" height="73" rx="2" fill="#3A2A1E"/><rect x="365" y="141" width="20" height="73" rx="2" fill="url(#bk)"/><rect x="367" y="149" width="16" height="2.2" fill="#D9B55A"/><rect x="367" y="202" width="16" height="2.2" fill="#D9B55A"/><rect x="373.8" y="164.36" width="2.4" height="21.9" rx="1" fill="#D9B55A" opacity=".9"/><rect x="387" y="133" width="18" height="81" rx="2" fill="#3A2A1E"/><rect x="387" y="133" width="18" height="81" rx="2" fill="url(#bk)"/><rect x="389" y="141" width="14" height="2.2" fill="#D9B55A"/><rect x="389" y="202" width="14" height="2.2" fill="#D9B55A"/><rect x="394.8" y="158.92000000000002" width="2.4" height="24.3" rx="1" fill="#D9B55A" opacity=".9"/><rect x="405" y="132" width="22" height="82" rx="2" fill="#6B1E2A"/><rect x="405" y="132" width="22" height="82" rx="2" fill="url(#bk)"/><rect x="407" y="140" width="18" height="2.2" fill="#D9B55A"/><rect x="407" y="202" width="18" height="2.2" fill="#D9B55A"/><rect x="414.8" y="158.24" width="2.4" height="24.599999999999998" rx="1" fill="#D9B55A" opacity=".9"/><rect x="427" y="137" width="22" height="77" rx="2" fill="#2E2A4F"/><rect x="427" y="137" width="22" height="77" rx="2" fill="url(#bk)"/><rect x="429" y="145" width="18" height="2.2" fill="#D9B55A"/><rect x="429" y="202" width="18" height="2.2" fill="#D9B55A"/><rect x="436.8" y="161.64" width="2.4" height="23.099999999999998" rx="1" fill="#D9B55A" opacity=".9"/><rect x="451" y="133" width="26" height="81" rx="2" fill="#6B1E2A"/><rect x="451" y="133" width="26" height="81" rx="2" fill="url(#bk)"/><rect x="453" y="141" width="22" height="2.2" fill="#D9B55A"/><rect x="453" y="202" width="22" height="2.2" fill="#D9B55A"/><rect x="462.8" y="158.92000000000002" width="2.4" height="24.3" rx="1" fill="#D9B55A" opacity=".9"/><rect x="479" y="131" width="22" height="83" rx="2" fill="#6B1E2A"/><rect x="479" y="131" width="22" height="83" rx="2" fill="url(#bk)"/><rect x="481" y="139" width="18" height="2.2" fill="#D9B55A"/><rect x="481" y="202" width="18" height="2.2" fill="#D9B55A"/><rect x="488.8" y="157.56" width="2.4" height="24.9" rx="1" fill="#D9B55A" opacity=".9"/><rect x="502" y="143" width="18" height="71" rx="2" fill="#1E4A3A"/><rect x="502" y="143" width="18" height="71" rx="2" fill="url(#bk)"/><rect x="504" y="151" width="14" height="2.2" fill="#D9B55A"/><rect x="504" y="202" width="14" height="2.2" fill="#D9B55A"/><rect x="509.8" y="165.72" width="2.4" height="21.3" rx="1" fill="#D9B55A" opacity=".9"/><rect x="522" y="139" width="26" height="75" rx="2" fill="#2E2A4F"/><rect x="522" y="139" width="26" height="75" rx="2" fill="url(#bk)"/><rect x="524" y="147" width="22" height="2.2" fill="#D9B55A"/><rect x="524" y="202" width="22" height="2.2" fill="#D9B55A"/><rect x="533.8" y="163.0" width="2.4" height="22.5" rx="1" fill="#D9B55A" opacity=".9"/><rect x="549" y="126" width="18" height="88" rx="2" fill="#1E4A3A"/><rect x="549" y="126" width="18" height="88" rx="2" fill="url(#bk)"/><rect x="551" y="134" width="14" height="2.2" fill="#D9B55A"/><rect x="551" y="202" width="14" height="2.2" fill="#D9B55A"/><rect x="556.8" y="154.16" width="2.4" height="26.4" rx="1" fill="#D9B55A" opacity=".9"/><rect x="567" y="139" width="24" height="75" rx="2" fill="#14365A"/><rect x="567" y="139" width="24" height="75" rx="2" fill="url(#bk)"/><rect x="569" y="147" width="20" height="2.2" fill="#D9B55A"/><rect x="569" y="202" width="20" height="2.2" fill="#D9B55A"/><rect x="577.8" y="163.0" width="2.4" height="22.5" rx="1" fill="#D9B55A" opacity=".9"/><rect x="592" y="143" width="18" height="71" rx="2" fill="#24305E"/><rect x="592" y="143" width="18" height="71" rx="2" fill="url(#bk)"/><rect x="594" y="151" width="14" height="2.2" fill="#D9B55A"/><rect x="594" y="202" width="14" height="2.2" fill="#D9B55A"/><rect x="599.8" y="165.72" width="2.4" height="21.3" rx="1" fill="#D9B55A" opacity=".9"/><rect x="10" y="214" width="620" height="9" rx="2" fill="#8A5A30"/><rect x="10" y="214" width="620" height="2" fill="#B48352"/></svg></div>
       </div>
       <div class="side">
-        <div class="timer compact" data-key="t7" data-min="10"></div>
+        <div class="timer compact" data-key="t7" data-min="5"></div>
         <div class="cabs"><div class="cab-grid" id="cabGrid"></div><p class="cab-count" id="cabCount"></p></div>
       </div>
     </div>
@@ -513,12 +555,14 @@ tr.hi td{background:var(--soft)}
 </section>
 <section class="slide marker" data-sec="שלב 7: הארונות" data-title="כמה השגנו: הארונות" id="results-7">
   <div class="strip"><span class="sec">סיכום שלב 7</span><span>הארונות</span></div>
-  <div class="body"><h2>בואו נראה כמה השגנו בשלב 7 🎯</h2><a class="golink" href="https://www.charidy.com/yachdavc" target="_blank" rel="noopener">לצפייה בתוצאות באתר ההתרמה ←</a><p class="url ltr">charidy.com/yachdavc</p></div>
+  <div class="body"><h2>בואו נראה כמה השגנו בשלב 7 🎯</h2>
+    <div class="live-res"><div><span>בשלב הזה</span><b class="since-stage" data-stage="7">…</b></div><div><span>מתחילת הערב</span><b class="since-base">…</b></div></div>
+    <a class="golink small" href="https://www.charidy.com/yachdavc" target="_blank" rel="noopener">לעמוד ההתרמה ←</a></div>
 </section>
 
 <!-- STAGE 8 -->
-<section class="slide" data-sec="שלב 8: משלבים כוחות" data-title="משלבים כוחות" id="stage-8">
-  <div class="strip"><span class="sec">שלב 8 מתוך 9</span><span>משלבים כוחות</span><span class="need">⏱ 10 דקות</span></div>
+<section class="slide" data-sec="שלב 8: משלבים כוחות" data-title="משלבים כוחות" id="stage-8" data-stagenum="8">
+  <div class="strip"><span class="sec">שלב 8 מתוך 11</span><span>משלבים כוחות</span><span class="need">⏱ 5 דקות</span></div>
   <div class="body">
     <div><h2>שלב 8: משלבים כוחות 🤝</h2><p class="sub">או בשמה האחר: שיטת עוז</p></div>
     <div class="task">
@@ -531,13 +575,13 @@ tr.hi td{background:var(--soft)}
       <div class="side">
         <div class="wa mini"><div class="wa-top"><i class="wa-av">👨‍👩‍👧‍👦</i><div><b>המשפחה ❤️</b><small>סבתא, דודה רחל, אבא ועוד 23</small></div></div>
           <div class="wa-body"><div class="bub out show" data-delay="400">היי משפחה ❤️ מה דעתכם שננציח יחד את סבא? בית הכנסת החדש שאנחנו בונים מחפש תורמים ל[פריט], ואם כולנו ניקח חלק, זה יהיה לזכרו. מה אומרים?<span class="meta">21:40 <em>✓✓</em></span></div></div></div>
-        <div class="timer compact" data-key="t8" data-min="10"></div>
+        <div class="timer compact" data-key="t8" data-min="5"></div>
       </div>
     </div>
   </div>
 </section>
 <section class="slide" data-sec="שלב 8: משלבים כוחות" data-title="הקטלוג והמחירים" id="catalog">
-  <div class="strip"><span class="sec">שלב 8 מתוך 9</span><span>הקטלוג</span><span class="need">⏱ 10 דקות</span></div>
+  <div class="strip"><span class="sec">שלב 8 מתוך 11</span><span>הקטלוג</span><span class="need">⏱ 5 דקות</span></div>
   <div class="body">
     <h2>📖 הנה הקטלוג, הנה המחירים</h2>
     <div class="task">
@@ -548,18 +592,20 @@ tr.hi td{background:var(--soft)}
         <tr><td>[פריט]</td><td class="num">[מחיר]</td></tr>
         <tr><td>[פריט]</td><td class="num">[מחיר]</td></tr>
       </table></div>
-      <div class="timer compact" data-key="t8" data-min="10"></div>
+      <div class="timer compact" data-key="t8" data-min="5"></div>
     </div>
   </div>
 </section>
 <section class="slide marker" data-sec="שלב 8: משלבים כוחות" data-title="כמה השגנו: משלבים כוחות" id="results-8">
   <div class="strip"><span class="sec">סיכום שלב 8</span><span>משלבים כוחות</span></div>
-  <div class="body"><h2>בואו נראה כמה השגנו בשלב 8 🎯</h2><a class="golink" href="https://www.charidy.com/yachdavc" target="_blank" rel="noopener">לצפייה בתוצאות באתר ההתרמה ←</a><p class="url ltr">charidy.com/yachdavc</p></div>
+  <div class="body"><h2>בואו נראה כמה השגנו בשלב 8 🎯</h2>
+    <div class="live-res"><div><span>בשלב הזה</span><b class="since-stage" data-stage="8">…</b></div><div><span>מתחילת הערב</span><b class="since-base">…</b></div></div>
+    <a class="golink small" href="https://www.charidy.com/yachdavc" target="_blank" rel="noopener">לעמוד ההתרמה ←</a></div>
 </section>
 
 <!-- STAGE 9 -->
-<section class="slide" data-sec="שלב 9: הדוד העשיר" data-title="הדוד העשיר מאמריקה" id="stage-9">
-  <div class="strip"><span class="sec">שלב 9 מתוך 9</span><span>יש לי דוד עשיר מאמריקה</span><span class="need">⏱ 10 דקות</span></div>
+<section class="slide" data-sec="שלב 9: הדוד העשיר" data-title="הדוד העשיר מאמריקה" id="stage-9" data-stagenum="9">
+  <div class="strip"><span class="sec">שלב 9 מתוך 11</span><span>יש לי דוד עשיר מאמריקה</span><span class="need">⏱ 5 דקות</span></div>
   <div class="body">
     <div><h2>שלב 9: יש לי דוד עשיר מאמריקה 💰🇺🇸</h2><p class="sub">(טוב, הוא לא חייב להיות מאמריקה. אבל הוא כן חייב להיות עשיר 😉)</p></div>
     <div class="task">
@@ -571,20 +617,53 @@ tr.hi td{background:var(--soft)}
       <div class="side">
         <div class="wa mini"><div class="wa-top"><i class="wa-av">👤</i><div><b>וולמן</b><small>מחובר</small></div></div>
           <div class="wa-body"><div class="bub out show" data-delay="400">משה כהן, 050-0000000. דוד שלי, מכיר את בית הכנסת. מעדיף שאני אפנה אליו, צריך קצת הכנה.<span class="meta">21:52 <em>✓✓</em></span></div></div></div>
-        <div class="timer compact" data-key="t9" data-min="10"></div>
+        <div class="timer compact" data-key="t9" data-min="5"></div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- STAGE 10 -->
+<section class="slide" data-sec="שלב 10: רושמים שמות" data-title="רושמים שמות" id="stage-10" data-stagenum="10">
+  <div class="strip"><span class="sec">שלב 10 מתוך 11</span><span>רושמים שמות</span><span class="need">⏱ 5 דקות</span></div>
+  <div class="body">
+    <h2>שלב 10: רושמים שמות 📝</h2>
+    <div class="task">
+      <div class="lines">
+        <p>עוז מחלק לכם עכשיו <span class="mark">סיכום של הגיוסים שלכם</span> עד הערב.</p>
+        <p>קחו את 5 הדקות הקרובות ותרשמו <b>כמה שיותר שמות</b> של אנשים שעדיין לא תרמו.</p>
+        <div class="pills plain"><span>חברים</span><span>משפחה</span><span>קולגות</span><span>שכנים</span></div>
+      </div>
+      <div class="timer" data-key="t10" data-min="5"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STAGE 11 -->
+<section class="slide dark center" data-sec="שלב 11: מתקשרים" data-title="ועכשיו: מתקשרים" id="stage-11" data-stagenum="11">
+  <div class="clap" aria-hidden="true"></div>
+  <div class="strip"><span class="sec">שלב 11 מתוך 11</span><span>מתקשרים</span><span class="need">⏱ 25 דקות</span></div>
+  <div class="body">
+    <p class="lead" style="font-size:clamp(26px,3vw,40px)">ועכשיו:</p>
+    <h1><span class="mark">מתקשרים.</span> 📞</h1>
+    <div class="timer dark-t" data-key="t11" data-min="25"></div>
+  </div>
+</section>
+<section class="slide marker" data-sec="שלב 11: מתקשרים" data-title="כמה השגנו: מתקשרים" id="results-11">
+  <div class="strip"><span class="sec">סיכום שלב 11</span><span>מתקשרים</span></div>
+  <div class="body"><h2>בואו נראה כמה השגנו בשלב 11 🎯</h2>
+    <div class="live-res"><div><span>בשלב הזה</span><b class="since-stage" data-stage="11">…</b></div><div><span>מתחילת הערב</span><b class="since-base">…</b></div></div>
+    <a class="golink small" href="https://www.charidy.com/yachdavc" target="_blank" rel="noopener">לעמוד ההתרמה ←</a></div>
+</section>
+
 <section class="slide dark center" data-sec="סיום" data-title="הגענו ליעד?" id="end">
   <div class="clap" aria-hidden="true"></div>
-  <div class="strip"><span class="sec">שלב 10</span><span>היעד</span></div>
+  <div class="strip"><span class="sec">סיום</span><span>היעד</span></div>
   <div class="body">
     <p class="lead" style="font-size:clamp(24px,2.8vw,36px)">אז היעד שלנו היה</p>
     <h1><span class="mark">100,000 ש״ח</span></h1>
     <h2>בואו נראה אם הגענו ליעד, ומגיע לנו על האש 🔥🍖</h2>
-    <a class="golink light" href="https://www.charidy.com/yachdavc" target="_blank" rel="noopener">לצפייה בתוצאות באתר ההתרמה ←</a>
+    <div class="goal"><div class="goal-n"><span>גייסנו הערב</span><b class="since-base">…</b></div><div class="goal-bar"><i id="goalFill"></i></div><p class="goal-p" id="goalPct"></p></div>
   </div>
 </section>
 
@@ -697,10 +776,84 @@ tr.hi td{background:var(--soft)}
   }
   document.querySelectorAll('.wa-replay').forEach(function(b){b.addEventListener('click',function(){playWa(b.closest('.slide'))})});
 
+
+  /* live charidy */
+  var API='https://api.charidy.com/api/v1/campaign/48427';
+  var LIVE={total:null,ok:null,last:0};
+  var teams={},teamsLoaded=0,seen=null,polling=false,lastPoll=0;
+  var dot=document.createElement('div');dot.className='live-dot';dot.innerHTML='<i></i><span>מתחבר לצ׳רדי…</span>';(document.querySelector('.nav .count')||document.body).appendChild(dot);
+  var tbox=document.createElement('div');tbox.className='toasts';tbox.setAttribute('aria-live','polite');document.body.appendChild(tbox);
+  function ils(n){return '\u2066₪'+Math.round(n).toLocaleString('he-IL')+'\u2069'}
+  async function loadTeams(){teamsLoaded=Date.now();try{for(var p=1;p<=5;p++){var j=await (await fetch(API+'/teams?limit=100&page='+p)).json();var d=j.data||[];d.forEach(function(t){teams[t.id]=t.attributes.name});if(d.length<100)break}}catch(e){}}
+  function chime(){if(!actx)return;try{[[660,0],[880,.12],[1320,.24]].forEach(function(a){var o=actx.createOscillator(),g=actx.createGain(),n=actx.currentTime+a[1];o.type='triangle';o.frequency.value=a[0];g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.18,n+.02);g.gain.exponentialRampToValueAtTime(.0001,n+.35);o.connect(g);g.connect(actx.destination);o.start(n);o.stop(n+.37)})}catch(e){}}
+  function toast(x){
+    var a=x.attributes,tid=(a.team_id_list&&a.team_id_list[0])||a.team_id;
+    var by=tid&&teams[tid]?teams[tid]:'';
+    var el=document.createElement('div');el.className='toast';
+    var amt=a.hide_donation_amount?'תרומה חדשה! 🎉':ils(a.total);
+    el.innerHTML='<span class="amt"></span>'+(by?'<span class="by"></span>':'')+'<span class="who"></span>';
+    el.querySelector('.amt').textContent=amt;
+    if(by)el.querySelector('.by').textContent='ע״י '+by;
+    el.querySelector('.who').textContent=a.name?('תרם/ה: '+a.name):'';
+    tbox.appendChild(el);while(tbox.children.length>4)tbox.removeChild(tbox.firstChild);
+    requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add('in')})});
+    chime();
+    setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove()},500)},12000);
+  }
+  async function poll(){
+    if(polling)return;polling=true;lastPoll=Date.now();
+    try{
+      var res=await Promise.all([fetch(API+'?extend[]=campaign_stats').then(function(r){return r.json()}),fetch(API+'/donations?limit=25&page=1&sortBy=-time').then(function(r){return r.json()})]);
+      var total=res[0].data.relationships.campaign_stats.data.total;
+      LIVE.total=total;LIVE.ok=true;LIVE.last=Date.now();
+      if(data.base==null){data.base=total;data.baseAt=Date.now();save()}
+      snapshotCurrent();
+      var list=res[1].data||[];
+      if(seen===null){seen={};list.forEach(function(x){seen[x.id]=1})}
+      else{
+        var fresh=list.filter(function(x){return !seen[x.id]}).reverse();
+        if(fresh.length){
+          var need=fresh.some(function(x){var t=(x.attributes.team_id_list||[])[0];return t&&!teams[t]});
+          if(need&&Date.now()-teamsLoaded>20000)await loadTeams();
+          fresh.forEach(function(x,i){seen[x.id]=1;setTimeout(function(){toast(x)},i*1800)});
+        }
+      }
+    }catch(e){LIVE.ok=false}
+    polling=false;renderLive();
+  }
+  function curSlide(){return [].slice.call(document.querySelectorAll('.slide')).filter(function(s){return !s.hidden})[0]}
+  function snapshotCurrent(){
+    var s=curSlide();if(!s||LIVE.total==null)return;
+    var n=s.dataset.stagenum;
+    if(n&&data['ss'+n]==null){data['ss'+n]=LIVE.total;save()}
+  }
+  function renderLive(){
+    var t=LIVE.total;
+    dot.className='live-dot '+(LIVE.ok?'ok':(LIVE.ok===false?'bad':''));
+    var tm=LIVE.last?new Date(LIVE.last).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}):'';
+    dot.querySelector('span').textContent=LIVE.ok?('מחובר לצ׳רדי · עודכן '+tm):(LIVE.ok===false?'אין חיבור לצ׳רדי':'מתחבר לצ׳רדי…');
+    var since=(t!=null&&data.base!=null)?Math.max(0,t-data.base):null;
+    document.querySelectorAll('.since-base').forEach(function(b){b.textContent=since==null?'…':ils(since)});
+    document.querySelectorAll('.since-stage').forEach(function(b){var ss=data['ss'+b.dataset.stage];b.textContent=(t==null||ss==null)?'…':ils(Math.max(0,t-ss))});
+    var gf=document.getElementById('goalFill'),gp=document.getElementById('goalPct');
+    if(gf&&since!=null){var p=Math.min(100,since/100000*100);gf.style.width=p+'%';gp.textContent=since>=100000?'הגענו ליעד! 🎉🔥':('עוד '+ils(100000-since)+' ליעד של ₪100,000')}
+    var bi=document.getElementById('baseInfo');
+    if(bi)bi.textContent=data.baseAt?('המונה מאופס מ־'+new Date(data.baseAt).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})):'';
+  }
+  document.getElementById('baseReset').addEventListener('click',function(){
+    if(LIVE.total==null){poll();return}
+    data.base=LIVE.total;data.baseAt=Date.now();
+    Object.keys(data).forEach(function(k){if(/^ss\d+$/.test(k))delete data[k]});
+    save();renderLive();
+  });
+  loadTeams();poll();setInterval(poll,30000);setInterval(renderLive,15000);
+
   window.__onShow=function(slide){
     slide.querySelectorAll('.timer').forEach(function(el){var s=st(el.dataset.key,+el.dataset.min);if(!s.started){s.started=true;s.running=true;s.endAt=Date.now()+s.remaining}});
     if(slide.querySelector('.wa'))playWa(slide);
     paint();totals();
+    snapshotCurrent();renderLive();
+    if(slide.querySelector('.since-base,.since-stage')&&Date.now()-lastPoll>1500)poll();
   };
 })();
 </script>
